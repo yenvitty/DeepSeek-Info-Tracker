@@ -1,0 +1,13 @@
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <rect width="16" height="16" rx="3.2" fill="#13131e"/>
+  <rect width="16" height="16" rx="3.2" fill="none" stroke="#252535" stroke-width="1"/>
+  <!-- Waveform icon -->
+  <polyline
+    points="2,8 4,8 5.6,12.8 8,3.2 10.4,8 14,8"
+    fill="none"
+    stroke="#6366f1"
+    stroke-width="1.28"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

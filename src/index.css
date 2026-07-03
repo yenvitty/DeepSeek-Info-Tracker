@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-bg-base text-text-primary;
+    margin: 0;
+    padding: 0;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-bg-base;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-card border border-bg-border rounded-xl;
+  }
+
+  .card-elevated {
+    @apply bg-bg-elevated border border-bg-border rounded-xl;
+  }
+
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-150 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply btn bg-bg-elevated text-text-secondary border border-bg-border hover:bg-bg-hover hover:text-text-primary active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply btn text-text-secondary hover:bg-bg-hover hover:text-text-primary active:scale-95;
+  }
+
+  .btn-danger {
+    @apply btn bg-status-error/10 text-status-error border border-status-error/20 hover:bg-status-error/20 active:scale-95;
+  }
+
+  .input {
+    @apply bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-blue {
+    @apply badge bg-accent/10 text-accent border border-accent/20;
+  }
+
+  .badge-green {
+    @apply badge bg-status-success/10 text-status-success border border-status-success/20;
+  }
+
+  .badge-amber {
+    @apply badge bg-status-warning/10 text-status-warning border border-status-warning/20;
+  }
+
+  .badge-red {
+    @apply badge bg-status-error/10 text-status-error border border-status-error/20;
+  }
+
+  .kpi-card {
+    @apply card p-5 flex flex-col gap-3 hover:border-accent/30 transition-colors duration-200;
+  }
+
+  .table-row {
+    @apply border-b border-bg-border hover:bg-bg-hover transition-colors duration-100;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-text-secondary uppercase tracking-wider;
+  }
+}
+
+/* Recharts customizations */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #1a1a28 !important;
+  border: 1px solid #252535 !important;
+  border-radius: 8px !important;
+  color: #e2e8f0 !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #252535 !important;
+}
+
+.recharts-text {
+  fill: #64748b !important;
+  font-size: 11px !important;
+}
+
+/* Custom scrollbar for tables */
+.overflow-x-auto::-webkit-scrollbar {
+  height: 4px;
+}
+
+/* Drag over state */
+.drag-over {
+  @apply border-accent bg-accent/5;
+}
+
+/* Animated gradient for loading */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #1a1a28 25%,
+    #252535 50%,
+    #1a1a28 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
