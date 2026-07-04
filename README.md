@@ -1,6 +1,8 @@
 # DeepSeek Info Tracker
 
-A powerful Chrome Extension (Manifest V3) for analyzing your DeepSeek API usage — with interactive charts, per-key cost breakdowns, and pricing simulations. All processing happens **100% locally** in your browser.
+A multi-page React web app packaged as a Chrome Extension (Manifest V3) for analyzing your DeepSeek API usage — with interactive charts, per-key cost breakdowns, and pricing simulations. All processing happens **100% locally** in your browser.
+
+The core app runs as standalone HTML pages (dashboard, chart) or as a Chrome Extension popup. A separate marketing website is included in the `website/` directory.
 
 ---
 
@@ -18,7 +20,7 @@ A powerful Chrome Extension (Manifest V3) for analyzing your DeepSeek API usage 
 | **Export** | CSV, JSON, PNG chart, HTML report snapshot |
 | **Alerts** | Set daily/monthly cost thresholds with visual warnings |
 | **Full-screen Charts** | Open any chart in a dedicated tab |
-| **IndexedDB Storage** | Data persists across popup closes via Dexie |
+| **IndexedDB Storage** | Data persists across sessions via Dexie |
 | **Privacy** | Zero external requests — everything is local |
 
 ---
@@ -53,7 +55,7 @@ user123,2024-01-02,deepseek-coder,token,0.03,USD
 - **PapaParse** (streaming CSV parsing)
 - **JSZip** (ZIP extraction)
 - **Dexie** (IndexedDB — persistent data)
-- **Zustand** (state management with chrome.storage persistence)
+- **Zustand** (state management with localStorage/chrome.storage persistence)
 
 ---
 
@@ -74,7 +76,7 @@ npm install canvas   # Install canvas package first
 npm run icons
 ```
 
-### Development (browser preview)
+### Development (web preview)
 ```bash
 npm run dev
 # Open http://localhost:5173/dashboard.html
@@ -85,7 +87,17 @@ npm run dev
 npm run build
 ```
 
-This creates a `dist/` folder ready to load in Chrome.
+This creates a `dist/` folder with three standalone HTML pages (`popup.html`, `dashboard.html`, `chart.html`) ready to load in Chrome as an unpacked extension.
+
+---
+
+## Running as a Web App
+
+The app works as a standalone web app without the extension. Simply serve the `dist/` folder (or use `npm run dev`) and open:
+
+- **Dashboard**: `http://localhost:5173/dashboard.html`
+- **Full-screen Chart**: `http://localhost:5173/chart.html`
+- **Popup**: `http://localhost:5173/popup.html`
 
 ---
 
@@ -162,6 +174,7 @@ project/
 │           ├── DailyTokensChart.jsx   # Stacked area (hit/miss/output)
 │           ├── TokenDistributionChart.jsx # Donut chart
 │           └── TopKeysChart.jsx       # Horizontal bar (top 8 keys)
+├── website/                    # Marketing/description website (standalone React app)
 ├── popup.html                 # Popup HTML entry
 ├── dashboard.html             # Dashboard HTML entry
 ├── chart.html                 # Full-screen chart HTML entry
@@ -177,8 +190,8 @@ project/
 - **API keys** are masked by default (shows last 4 chars)
 - **Reveal** requires explicit confirmation dialog
 - **Zero network requests** — all parsing and storage is local
-- **IndexedDB** is scoped to the extension's origin only
-- **chrome.storage.local** used for settings persistence
+- **IndexedDB** is scoped to the app's origin
+- **chrome.storage.local** used for settings persistence in extension mode, **localStorage** as fallback in web mode
 
 ---
 
